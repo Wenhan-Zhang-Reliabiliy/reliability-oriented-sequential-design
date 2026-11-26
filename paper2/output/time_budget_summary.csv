@@ -1,0 +1,3 @@
+"scenario","true_model","time_budget","replicates","reliability_rmse","entropy_rmse","rmse_reduction","lower","upper","reliability_time","entropy_time","reliability_batches","entropy_batches","reliability_failures","entropy_failures"
+"Sparse","LN-L",13000,1000,0.970199399345932,0.942127049440799,-2.97967773261534,-7.93610015068279,1.83939800477436,13000,13000,15,21.266,8.111,7.596
+"Offset","LN-Q",13000,1000,0.521979775497146,0.688219683986479,24.155064488478,20.5507945980971,27.5898067184611,13000,13000,15.002,18.503,29.297,26.422

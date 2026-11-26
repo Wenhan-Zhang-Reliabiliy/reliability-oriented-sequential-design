@@ -1,0 +1,85 @@
+"type","scenario","true_model","comparison","estimate","lower","upper"
+"Natural-scale policy","Baseline","W-L","Entropy",19.8476293531591,14.2838840046544,25.1995134768177
+"Natural-scale policy","Baseline","W-L","Static",11.1629589182735,7.46589243946201,14.9761716866666
+"Natural-scale policy","Baseline","W-L","Cyclic",33.3942661207064,27.5907354281207,38.8776733709226
+"Within-variance difference","Baseline","W-L","Reliability - Entropy",-0.0367759820844806,-0.0395485505356352,-0.0340411033430672
+"Bias difference","Baseline","W-L","Reliability - Entropy",-0.091153660716988,-0.108932626019577,-0.0733187907302809
+"Estimator","Baseline","W-L","BMA vs map",19.8271148902326,17.8334348604301,21.6843670157984
+"Estimator","Baseline","W-L","BMA vs oracle",-38.0832010701838,-41.9419286449727,-34.3795015981012
+"Natural-scale policy","Baseline","W-Q","Entropy",10.1492635353306,7.03672515624069,13.2264079349973
+"Natural-scale policy","Baseline","W-Q","Static",3.88905320690967,1.18094705865648,6.61654971687745
+"Natural-scale policy","Baseline","W-Q","Cyclic",21.4785114434892,17.8510214900157,25.056238313922
+"Within-variance difference","Baseline","W-Q","Reliability - Entropy",-0.0320996345279102,-0.0337311242176874,-0.0305970689896183
+"Bias difference","Baseline","W-Q","Reliability - Entropy",-0.00243358834373125,-0.0200445525942476,0.0146048312921811
+"Estimator","Baseline","W-Q","BMA vs map",11.667960774257,9.85897830152321,13.3823159729841
+"Estimator","Baseline","W-Q","BMA vs oracle",-50.3658208970325,-55.0141251641481,-45.6000363901331
+"Natural-scale policy","Baseline","LN-L","Entropy",-5.13957202339408,-14.2530218245575,3.47084986053779
+"Natural-scale policy","Baseline","LN-L","Static",-8.36168012280467,-14.4052417448783,-2.69390644302988
+"Natural-scale policy","Baseline","LN-L","Cyclic",21.0006598119645,14.1576122139715,27.3215401469342
+"Within-variance difference","Baseline","LN-L","Reliability - Entropy",-0.306329575614325,-0.328807312283758,-0.284703490373037
+"Bias difference","Baseline","LN-L","Reliability - Entropy",0.180787119043225,0.145354591391443,0.216522080861549
+"Estimator","Baseline","LN-L","BMA vs map",10.6988529418687,8.27138077396007,12.9691678219765
+"Estimator","Baseline","LN-L","BMA vs oracle",-21.8598203550617,-27.7828643823275,-16.5591847337224
+"Natural-scale policy","Baseline","LN-Q","Entropy",20.6782491644366,17.6306147391889,23.5213364901621
+"Natural-scale policy","Baseline","LN-Q","Static",19.3357217173245,16.7171721352471,21.900704313992
+"Natural-scale policy","Baseline","LN-Q","Cyclic",22.2505113172155,19.1588193678581,25.1655134685154
+"Within-variance difference","Baseline","LN-Q","Reliability - Entropy",-0.0996958182733848,-0.106973663411456,-0.0929396052702741
+"Bias difference","Baseline","LN-Q","Reliability - Entropy",0.167603090836026,0.138195123925302,0.195701195572481
+"Estimator","Baseline","LN-Q","BMA vs map",15.2395471523221,13.4019255091303,16.9793411808848
+"Estimator","Baseline","LN-Q","BMA vs oracle",-37.0676813693251,-40.9585937342586,-33.5313507412624
+"Natural-scale policy","Sparse","W-L","Entropy",15.1795861283401,9.69779785377745,20.279612767286
+"Natural-scale policy","Sparse","W-L","Static",13.1300501170233,8.62633620708446,17.6810147527475
+"Natural-scale policy","Sparse","W-L","Cyclic",32.3202024789185,27.0384440851701,37.2320670592486
+"Within-variance difference","Sparse","W-L","Reliability - Entropy",-0.0686045701808619,-0.0760370672478932,-0.0615681203180188
+"Bias difference","Sparse","W-L","Reliability - Entropy",-0.10305723692557,-0.124949322619357,-0.0809725436841506
+"Estimator","Sparse","W-L","BMA vs map",18.1321675629046,15.8487495717342,20.3151737235404
+"Estimator","Sparse","W-L","BMA vs oracle",-33.42677920806,-37.6168668933255,-29.4258332567969
+"Natural-scale policy","Sparse","W-Q","Entropy",13.3759737714218,9.6296260943992,16.9305572639209
+"Natural-scale policy","Sparse","W-Q","Static",4.50634275795465,1.73487375390242,7.30321038368449
+"Natural-scale policy","Sparse","W-Q","Cyclic",20.6954029575907,16.7063283770935,24.5854005858149
+"Within-variance difference","Sparse","W-Q","Reliability - Entropy",-0.0498213032266574,-0.0530595592441407,-0.0467841268964311
+"Bias difference","Sparse","W-Q","Reliability - Entropy",0.0166120415641438,-0.00369330214418773,0.037455238225554
+"Estimator","Sparse","W-Q","BMA vs map",13.1513774752747,11.5277679664248,14.7321445214064
+"Estimator","Sparse","W-Q","BMA vs oracle",-47.8360270925425,-51.7666567865299,-44.0266549413615
+"Natural-scale policy","Sparse","LN-L","Entropy",2.90868820126049,-7.64681499974802,12.1139037617432
+"Natural-scale policy","Sparse","LN-L","Static",5.62744849833665,-1.87876331292467,13.183706928753
+"Natural-scale policy","Sparse","LN-L","Cyclic",26.6941797349752,19.5637243700035,33.1514085772765
+"Within-variance difference","Sparse","LN-L","Reliability - Entropy",-0.739125684156318,-0.785446506952123,-0.694378505819692
+"Bias difference","Sparse","LN-L","Reliability - Entropy",0.142356063056493,0.0934612150521193,0.191493351348757
+"Estimator","Sparse","LN-L","BMA vs map",16.4622543213304,14.7895996200744,18.0764868444317
+"Estimator","Sparse","LN-L","BMA vs oracle",-11.6200620474209,-16.8451875173121,-6.92978595628586
+"Natural-scale policy","Sparse","LN-Q","Entropy",29.5407320411946,25.1913316012404,33.4430056415358
+"Natural-scale policy","Sparse","LN-Q","Static",20.4639468900736,17.1154917523655,23.4970526116398
+"Natural-scale policy","Sparse","LN-Q","Cyclic",27.5715353985205,23.4058747928828,31.5880242931732
+"Within-variance difference","Sparse","LN-Q","Reliability - Entropy",-0.389953640340812,-0.418139701930351,-0.362949999880032
+"Bias difference","Sparse","LN-Q","Reliability - Entropy",0.397024059110887,0.353692436973976,0.440653279733479
+"Estimator","Sparse","LN-Q","BMA vs map",16.4789718052377,14.5917160589894,18.2227035173207
+"Estimator","Sparse","LN-Q","BMA vs oracle",-33.1155776997647,-36.6899801407621,-29.9189582246781
+"Natural-scale policy","Offset","W-L","Entropy",16.0925248465851,10.8576317908322,20.8200126075009
+"Natural-scale policy","Offset","W-L","Static",10.3569473974177,6.04715055877245,14.7854639242378
+"Natural-scale policy","Offset","W-L","Cyclic",26.9438469438877,21.8623361129135,31.7760693393612
+"Within-variance difference","Offset","W-L","Reliability - Entropy",-0.0386790519257396,-0.041310758634882,-0.0361865951655566
+"Bias difference","Offset","W-L","Reliability - Entropy",-0.0489490830438628,-0.0663609343018931,-0.0313037404118296
+"Estimator","Offset","W-L","BMA vs map",11.9739618295883,9.59787476297808,14.139029526654
+"Estimator","Offset","W-L","BMA vs oracle",-41.2798285827288,-45.1633292707591,-37.5133322954986
+"Natural-scale policy","Offset","W-Q","Entropy",10.6314348062464,7.1269206925865,14.2524811963725
+"Natural-scale policy","Offset","W-Q","Static",4.19275576909157,1.26755656616204,7.15128349506365
+"Natural-scale policy","Offset","W-Q","Cyclic",23.8819649581482,20.4013833521955,27.4414492516361
+"Within-variance difference","Offset","W-Q","Reliability - Entropy",-0.0320841519908471,-0.0336562270841434,-0.0305187161301715
+"Bias difference","Offset","W-Q","Reliability - Entropy",0.00824353765842833,-0.00899329035204678,0.0253551016246167
+"Estimator","Offset","W-Q","BMA vs map",13.0479744923672,11.3527465805119,14.6512691796296
+"Estimator","Offset","W-Q","BMA vs oracle",-39.8295172767164,-44.0688604881599,-35.634805862754
+"Natural-scale policy","Offset","LN-L","Entropy",-7.45994760557021,-15.9288211988389,-0.219055240618006
+"Natural-scale policy","Offset","LN-L","Static",-14.1826947680679,-20.2378517411359,-8.49293720459721
+"Natural-scale policy","Offset","LN-L","Cyclic",14.4717108195996,7.76728407983287,20.3752653067908
+"Within-variance difference","Offset","LN-L","Reliability - Entropy",-0.321426079223907,-0.346216222063191,-0.297666573794708
+"Bias difference","Offset","LN-L","Reliability - Entropy",0.252584858975085,0.216670900330202,0.290020928653653
+"Estimator","Offset","LN-L","BMA vs map",8.08292888455813,5.99585918951444,10.0348322957993
+"Estimator","Offset","LN-L","BMA vs oracle",-36.925236675048,-43.0291794762464,-30.9018944826168
+"Natural-scale policy","Offset","LN-Q","Entropy",27.8341022418485,24.5618049007787,30.8940010862734
+"Natural-scale policy","Offset","LN-Q","Static",27.3582526594728,24.7580435913651,29.8489534271274
+"Natural-scale policy","Offset","LN-Q","Cyclic",27.121301084098,23.7468092226741,30.306771991214
+"Within-variance difference","Offset","LN-Q","Reliability - Entropy",-0.0945181815398188,-0.0995009642357683,-0.0898973289412981
+"Bias difference","Offset","LN-Q","Reliability - Entropy",0.17417650750097,0.146899460290229,0.202570909309549
+"Estimator","Offset","LN-Q","BMA vs map",11.8965209205353,10.0331319366843,13.6490372261101
+"Estimator","Offset","LN-Q","BMA vs oracle",-33.91067174842,-37.9784303397568,-30.0909412019933

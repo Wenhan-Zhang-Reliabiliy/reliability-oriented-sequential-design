@@ -1,0 +1,6 @@
+particles 800
+jitter 0
+scenario Sparse
+true_index 3
+replicates 1000
+uniform_seed offset 500000

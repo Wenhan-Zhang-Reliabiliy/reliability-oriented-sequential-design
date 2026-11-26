@@ -1,0 +1,5 @@
+time_budget 13000
+replicates 1000
+particles 800
+jitter 0.01
+maximum_batches 23

@@ -1,0 +1,4 @@
+"scenario","true_model","batches","max_probability_error","max_probability_error_3200","median_absolute_h_error","median_absolute_h_error_3200","max_absolute_h_error","adaptive_decisions","agreement_800_count","agreement_3200_count","design_agreement","design_agreement_3200","median_relative_regret","median_relative_regret_3200","max_relative_regret","max_relative_regret_3200"
+"Sparse","LN-L",18,0.0297048209033236,0.0117352147577922,0.0342401186499033,0.0117252480023944,0.0657845753166288,12,12,12,1,1,0,0,0,0
+"Baseline","LN-Q",18,0.0388461471161745,0.00846682312984198,0.0177034535370137,0.0173851467459507,0.0414779012168154,12,12,12,1,1,0,0,0,0
+"Offset","LN-Q",18,0.0447879080267548,0.0250533991878775,0.0202193867556228,0.00997830466582528,0.0414577941316481,12,11,12,0.916666666666667,1,0,0,0.0199059940093561,0

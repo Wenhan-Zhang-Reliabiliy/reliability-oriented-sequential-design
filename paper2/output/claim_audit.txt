@@ -1,0 +1,9 @@
+All audited manuscript claims agree with canonical outputs.
+Comparisons: 36 paired policy comparisons
+Entropy reduction range: -1.708 to 41.303
+Static reduction range: 0.321 to 39.311
+Cyclic reduction range: 11.693 to 39.048
+Negative correct-model differences versus entropy: 8
+LN-Q entropy reductions: 31.432, 41.303, 34.924
+Voltage BMA reliability: 0.737501447554208
+Voltage between-model fraction: 0.0481746857100152

@@ -1,0 +1,6 @@
+seed 20261122
+particles_per_model 20000
+inspection_time 1000
+failures 2
+historical_data 80 and 100 V exact times
+new_data 120 V current-status versus exact times under the same prior

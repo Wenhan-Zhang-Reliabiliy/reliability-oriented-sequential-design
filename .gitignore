@@ -1,0 +1,15 @@
+.Rhistory
+.RData
+.Ruserdata
+*.log
+*.aux
+*.abs
+*.out
+*.bbl
+*.blg
+*.fdb_latexmk
+*.fls
+*.tex
+paper2/manuscript/
+paper2/output_pre_probability_fix/
+paper2/review/
