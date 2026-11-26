@@ -5,7 +5,7 @@ expected_replicates <- as.integer(Sys.getenv("PAPER2_REPLICATES", "1000"))
 output_tag <- Sys.getenv("PAPER2_OUTPUT_TAG", "")
 policies <- c("Entropy", "Cyclic", "Static", "Reliability")
 files <- unlist(lapply(scenario_levels, function(scenario) {
-  paste0("paper2/output/confirmatory_", tolower(scenario), "_true_", 1:4, ".csv")
+  paste0("reliability-oriented-design/output/confirmatory_", tolower(scenario), "_true_", 1:4, ".csv")
 }))
 stopifnot(all(file.exists(files)))
 results <- do.call(rbind, lapply(files, read.csv))
@@ -30,7 +30,7 @@ cell_summary <- do.call(rbind, lapply(split(results,
     mean_between_fraction = mean(x$between_fraction),
     mean_seconds = mean(x$elapsed), minimum_ess = min(x$min_ess))
 }))
-write.csv(cell_summary, paste0("paper2/output/confirmatory_cell_summary", output_tag, ".csv"),
+write.csv(cell_summary, paste0("reliability-oriented-design/output/confirmatory_cell_summary", output_tag, ".csv"),
           row.names = FALSE)
 
 comparisons <- list()
@@ -70,6 +70,6 @@ for (scenario in scenario_levels) {
   }
 }
 comparisons <- do.call(rbind, comparisons)
-write.csv(comparisons, paste0("paper2/output/confirmatory_comparisons", output_tag, ".csv"),
+write.csv(comparisons, paste0("reliability-oriented-design/output/confirmatory_comparisons", output_tag, ".csv"),
           row.names = FALSE)
 print(cell_summary, row.names = FALSE)

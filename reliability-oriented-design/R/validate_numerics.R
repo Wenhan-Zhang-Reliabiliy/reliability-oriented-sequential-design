@@ -1,4 +1,4 @@
-source("paper2/R/model_discrimination.R")
+source("reliability-oriented-design/R/model_discrimination.R")
 set.seed(20261121)
 
 for (family in c("Weibull", "Lognormal")) {

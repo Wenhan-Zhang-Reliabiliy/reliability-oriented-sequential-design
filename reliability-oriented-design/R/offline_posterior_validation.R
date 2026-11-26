@@ -1,4 +1,4 @@
-source("paper2/R/model_discrimination.R")
+source("reliability-oriented-design/R/model_discrimination.R")
 
 hermite_standard_normal <- function(n) {
   jacobian <- matrix(0, n, n)
@@ -235,20 +235,20 @@ for (scenario in scenarios) {
   flush.console()
 }
 outputs <- do.call(rbind, outputs)
-write.csv(outputs, "paper2/output/offline_posterior_validation.csv", row.names = FALSE)
+write.csv(outputs, "reliability-oriented-design/output/offline_posterior_validation.csv", row.names = FALSE)
 convergence <- do.call(rbind, convergence)
-write.csv(convergence, "paper2/output/quadrature_convergence.csv", row.names = FALSE)
+write.csv(convergence, "reliability-oriented-design/output/quadrature_convergence.csv", row.names = FALSE)
 outputs$design_agreement <- outputs$actual_next_stress == outputs$reference_next_stress &
   outputs$actual_next_time == outputs$reference_next_time
 outputs$design_agreement_3200 <- outputs$particle_3200_next_stress == outputs$reference_next_stress &
   outputs$particle_3200_next_time == outputs$reference_next_time
 write.csv(do.call(rbind, convergence_details),
-  "paper2/output/quadrature_convergence_details.csv", row.names = FALSE)
+  "reliability-oriented-design/output/quadrature_convergence_details.csv", row.names = FALSE)
 write.csv(do.call(rbind, high_order_details),
-  "paper2/output/quadrature_high_order_details.csv", row.names = FALSE)
+  "reliability-oriented-design/output/quadrature_high_order_details.csv", row.names = FALSE)
 write.csv(do.call(rbind, diagnostic_details),
-  "paper2/output/quadrature_candidate_diagnostics.csv", row.names = FALSE)
-source("paper2/R/summarize_offline_adaptive.R")
+  "reliability-oriented-design/output/quadrature_candidate_diagnostics.csv", row.names = FALSE)
+source("reliability-oriented-design/R/summarize_offline_adaptive.R")
 summary <- do.call(rbind, lapply(split(outputs, list(outputs$scenario, outputs$true_model),
                                       drop = TRUE), function(x) {
   adaptive <- x$batch >= 6 & x$batch < 18
@@ -277,6 +277,6 @@ summary <- do.call(rbind, lapply(split(outputs, list(outputs$scenario, outputs$t
     max_relative_regret = max(z$relative_regret, na.rm = TRUE),
     max_relative_regret_3200 = max(z$relative_regret_3200, na.rm = TRUE))
 }))
-write.csv(summary, "paper2/output/offline_posterior_validation_summary.csv", row.names = FALSE)
+write.csv(summary, "reliability-oriented-design/output/offline_posterior_validation_summary.csv", row.names = FALSE)
 print(summary, row.names = FALSE)
 print(convergence, row.names = FALSE)

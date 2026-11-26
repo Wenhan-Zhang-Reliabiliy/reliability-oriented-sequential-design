@@ -1,6 +1,6 @@
-x <- read.csv("paper2/output/offline_posterior_validation_summary.csv")
-convergence <- read.csv("paper2/output/quadrature_convergence_summary.csv")
-high_order <- read.csv("paper2/output/quadrature_high_order_summary.csv")
+x <- read.csv("reliability-oriented-design/output/offline_posterior_validation_summary.csv")
+convergence <- read.csv("reliability-oriented-design/output/quadrature_convergence_summary.csv")
+high_order <- read.csv("reliability-oriented-design/output/quadrature_high_order_summary.csv")
 x <- x[match(c("Baseline", "Sparse", "Offset"), x$scenario), ]
 convergence <- convergence[match(x$scenario, convergence$scenario), ]
 high_order <- high_order[match(x$scenario, high_order$scenario), ]
@@ -18,4 +18,4 @@ for (i in seq_len(nrow(x))) {
     round(12 * high_order$design_agreement_12_18[i])))
 }
 lines <- c(lines, "\\bottomrule", "\\end{tabular}")
-writeLines(lines, "paper2/manuscript/offline_validation_table.tex")
+writeLines(lines, "reliability-oriented-design/manuscript/offline_validation_table.tex")

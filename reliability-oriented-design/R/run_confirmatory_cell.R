@@ -1,4 +1,4 @@
-source("paper2/R/model_discrimination.R")
+source("reliability-oriented-design/R/model_discrimination.R")
 
 scenario_name <- Sys.getenv("PAPER2_SCENARIO", "Baseline")
 true_index <- as.integer(Sys.getenv("PAPER2_TRUE_MODEL", "1"))
@@ -20,7 +20,7 @@ if (!is.null(scenario$true_gamma) && model_specs$relation[true_index] == "Quadra
   true_theta[length(true_theta) - 1] <- scenario$true_gamma
 }
 output_prefix <- Sys.getenv("PAPER2_OUTPUT_PREFIX", "confirmatory")
-path <- paste0("paper2/output/", output_prefix, "_", tolower(scenario_name),
+path <- paste0("reliability-oriented-design/output/", output_prefix, "_", tolower(scenario_name),
                "_true_", true_index, ".csv")
 completed <- if (file.exists(path)) read.csv(path) else data.frame()
 first_replicate <- if (nrow(completed)) max(completed$replicate) + 1L else 1L

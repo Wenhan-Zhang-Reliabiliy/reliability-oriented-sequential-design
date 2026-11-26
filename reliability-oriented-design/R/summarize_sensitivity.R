@@ -7,7 +7,7 @@ output <- list()
 for (i in seq_len(nrow(configs))) {
   config <- configs[i, ]
   jitter_tag <- gsub(".", "p", as.character(config$jitter), fixed = TRUE)
-  path <- paste0("paper2/output/sensitivity_", tolower(config$scenario), "_true_",
+  path <- paste0("reliability-oriented-design/output/sensitivity_", tolower(config$scenario), "_true_",
     config$true_index, "_p", config$particles, "_j", jitter_tag, ".csv")
   x <- read.csv(path)
   stopifnot(nrow(x) == 2 * expected_replicates,
@@ -39,5 +39,5 @@ for (i in seq_len(nrow(configs))) {
     reliability_seconds = mean(reliability$elapsed), entropy_seconds = mean(entropy$elapsed))
 }
 output <- do.call(rbind, output)
-write.csv(output, "paper2/output/sensitivity_summary.csv", row.names = FALSE)
+write.csv(output, "reliability-oriented-design/output/sensitivity_summary.csv", row.names = FALSE)
 print(output, row.names = FALSE)

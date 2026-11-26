@@ -1,4 +1,4 @@
-source("paper2/R/model_discrimination.R")
+source("reliability-oriented-design/R/model_discrimination.R")
 case_seed <- as.integer(Sys.getenv("PAPER2_CASE_SEED", "20261122"))
 set.seed(case_seed)
 case_particles <- as.integer(Sys.getenv("PAPER2_CASE_PARTICLES", "20000"))
@@ -140,15 +140,15 @@ current <- posterior_summary(current_state, "Current-status")
 exact_state <- update_state_exact(initial_state, case_group$time, 0)
 exact <- posterior_summary(exact_state, "Exact times")
 trajectory <- rbind(current, exact)
-write.csv(trajectory, paste0("paper2/output/voltage_case_trajectory", output_tag, ".csv"),
+write.csv(trajectory, paste0("reliability-oriented-design/output/voltage_case_trajectory", output_tag, ".csv"),
           row.names = FALSE)
 distribution <- rbind(posterior_reliability_cdf(current_state, "Current-status"),
                       posterior_reliability_cdf(exact_state, "Exact times"))
-write.csv(distribution, paste0("paper2/output/voltage_reliability_distribution", output_tag, ".csv"),
+write.csv(distribution, paste0("reliability-oriented-design/output/voltage_reliability_distribution", output_tag, ".csv"),
           row.names = FALSE)
 metadata <- c(paste("seed", case_seed), paste("particles_per_model", case_particles),
   paste("inspection_time", inspection_time), paste("failures", failures),
   "historical_data 80 and 100 V exact times",
   "new_data 120 V current-status versus exact times under the same prior")
-writeLines(metadata, paste0("paper2/output/voltage_case_config", output_tag, ".txt"))
+writeLines(metadata, paste0("reliability-oriented-design/output/voltage_case_config", output_tag, ".txt"))
 print(trajectory, row.names = FALSE)

@@ -1,5 +1,5 @@
-source("paper2/R/model_discrimination.R")
-expressions <- parse("paper2/R/case_voltage.R")
+source("reliability-oriented-design/R/model_discrimination.R")
+expressions <- parse("reliability-oriented-design/R/case_voltage.R")
 needed <- c("exact_log_likelihood", "update_state_exact", "weighted_quantile")
 for (expression in expressions) {
   if (is.call(expression) && identical(expression[[1]], as.name("<-")) &&

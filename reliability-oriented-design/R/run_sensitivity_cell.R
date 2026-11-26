@@ -1,4 +1,4 @@
-source("paper2/R/model_discrimination.R")
+source("reliability-oriented-design/R/model_discrimination.R")
 scenario_name <- Sys.getenv("PAPER2_SCENARIO", "Sparse")
 true_index <- as.integer(Sys.getenv("PAPER2_TRUE_MODEL", "3"))
 particles <- as.integer(Sys.getenv("PAPER2_PARTICLES", "800"))
@@ -13,7 +13,7 @@ true_theta <- prior_for_spec(model_specs[true_index, ], alpha = scenario$true_al
 jitter_tag <- gsub(".", "p", as.character(jitter), fixed = TRUE)
 stem <- paste0("sensitivity_", tolower(scenario_name), "_true_", true_index,
                "_p", particles, "_j", jitter_tag)
-path <- paste0("paper2/output/", stem, ".csv")
+path <- paste0("reliability-oriented-design/output/", stem, ".csv")
 completed <- if (file.exists(path)) read.csv(path) else data.frame()
 first <- if (nrow(completed)) max(completed$replicate) + 1L else 1L
 if (first <= replicates) for (replicate in first:replicates) {
@@ -51,5 +51,5 @@ stopifnot(nrow(final) == 2 * replicates, all(table(final$policy) == replicates),
 writeLines(c(paste("particles", particles), paste("jitter", jitter),
   paste("scenario", scenario_name), paste("true_index", true_index),
   paste("replicates", replicates), "uniform_seed offset 500000"),
-  paste0("paper2/output/", stem, "_config.txt"))
+  paste0("reliability-oriented-design/output/", stem, "_config.txt"))
 cat("Finished", stem, "at", format(Sys.time()), "\n")

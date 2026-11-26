@@ -1,4 +1,4 @@
-comparisons <- read.csv("paper2/output/static_reliability_comparisons.csv")
+comparisons <- read.csv("reliability-oriented-design/output/static_reliability_comparisons.csv")
 scenarios <- c("Baseline", "Sparse", "Offset")
 models <- c("W-L", "W-Q", "LN-L", "LN-Q")
 lines <- c("\\begin{tabular}{llrrcc}", "\\toprule",
@@ -13,9 +13,9 @@ for (scenario in scenarios) for (model in models) {
     natural$reduction, natural$lower, natural$upper))
 }
 lines <- c(lines, "\\bottomrule", "\\end{tabular}")
-writeLines(lines, "paper2/manuscript/static_reliability_table.tex")
+writeLines(lines, "reliability-oriented-design/manuscript/static_reliability_table.tex")
 
-monotone <- read.csv("paper2/output/monotone_summary.csv")
+monotone <- read.csv("reliability-oriented-design/output/monotone_summary.csv")
 policy_order <- c("Entropy", "Cyclic", "Static", "Static-Reliability", "Reliability")
 monotone <- monotone[match(policy_order, monotone$policy), ]
 lines <- c("\\begin{tabular}{lrrrr}", "\\toprule",
@@ -27,4 +27,4 @@ for (i in seq_len(nrow(monotone))) {
     monotone$natural_rmse[i], monotone$oracle_rmse[i]))
 }
 lines <- c(lines, "\\bottomrule", "\\end{tabular}")
-writeLines(lines, "paper2/manuscript/monotone_table.tex")
+writeLines(lines, "reliability-oriented-design/manuscript/monotone_table.tex")

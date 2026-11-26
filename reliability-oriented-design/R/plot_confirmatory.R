@@ -1,4 +1,4 @@
-summary <- read.csv("paper2/output/confirmatory_cell_summary.csv")
+summary <- read.csv("reliability-oriented-design/output/confirmatory_cell_summary.csv")
 models <- c("W-L", "W-Q", "LN-L", "LN-Q")
 policies <- c("Entropy", "Cyclic", "Static", "Reliability")
 scenarios <- c("Baseline", "Sparse", "Offset")
@@ -26,11 +26,11 @@ plot_comparison <- function() {
     }
   }
 }
-cairo_pdf("paper2/output/confirmatory_policy_comparison.pdf", width = 10, height = 10,
+cairo_pdf("reliability-oriented-design/output/confirmatory_policy_comparison.pdf", width = 10, height = 10,
           family = "Arial")
 plot_comparison()
 dev.off()
-png("paper2/output/confirmatory_policy_comparison.png", width = 10, height = 10,
+png("reliability-oriented-design/output/confirmatory_policy_comparison.png", width = 10, height = 10,
     units = "in", res = 180)
 plot_comparison()
 dev.off()

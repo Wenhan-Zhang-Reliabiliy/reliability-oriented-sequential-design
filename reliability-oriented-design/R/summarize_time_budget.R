@@ -2,7 +2,7 @@ set.seed(20261122)
 expected_replicates <- as.integer(Sys.getenv("PAPER2_REPLICATES", "1000"))
 output <- list()
 for (config in list(list(scenario = "Sparse", index = 3), list(scenario = "Offset", index = 4))) {
-  path <- paste0("paper2/output/timebudget_", tolower(config$scenario), "_true_",
+  path <- paste0("reliability-oriented-design/output/timebudget_", tolower(config$scenario), "_true_",
                  config$index, "_t13000.csv")
   x <- read.csv(path)
   stopifnot(nrow(x) == 2 * expected_replicates,
@@ -32,5 +32,5 @@ for (config in list(list(scenario = "Sparse", index = 3), list(scenario = "Offse
     reliability_failures = mean(reliability$failures), entropy_failures = mean(entropy$failures))
 }
 output <- do.call(rbind, output)
-write.csv(output, "paper2/output/time_budget_summary.csv", row.names = FALSE)
+write.csv(output, "reliability-oriented-design/output/time_budget_summary.csv", row.names = FALSE)
 print(output, row.names = FALSE)

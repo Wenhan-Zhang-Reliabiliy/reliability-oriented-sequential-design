@@ -1,5 +1,5 @@
 files <- unlist(lapply(c("Baseline", "Sparse", "Offset"), function(scenario) {
-  paste0("paper2/output/confirmatory_", tolower(scenario), "_true_", 1:4, ".csv")
+  paste0("reliability-oriented-design/output/confirmatory_", tolower(scenario), "_true_", 1:4, ".csv")
 }))
 results <- do.call(rbind, lapply(files, read.csv))
 diagnostics <- do.call(rbind, lapply(split(results,
@@ -9,7 +9,7 @@ diagnostics <- do.call(rbind, lapply(split(results,
              estimate_sd = sd(x$bma_error), full_budget_rate = mean(x$batches == 18),
              early_stops = sum(x$batches < 18))
 }))
-write.csv(diagnostics, "paper2/output/confirmatory_diagnostics.csv", row.names = FALSE)
+write.csv(diagnostics, "reliability-oriented-design/output/confirmatory_diagnostics.csv", row.names = FALSE)
 stopifnot(sum(diagnostics$early_stops) == 0,
           sum(diagnostics$replicates * diagnostics$full_budget_rate) == 48000)
 reliability <- diagnostics[diagnostics$policy == "Reliability", ]

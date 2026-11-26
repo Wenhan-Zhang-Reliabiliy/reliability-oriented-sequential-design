@@ -1,4 +1,4 @@
-source("paper2/R/model_discrimination.R")
+source("reliability-oriented-design/R/model_discrimination.R")
 scenario_name <- Sys.getenv("PAPER2_SCENARIO", "Sparse")
 true_index <- as.integer(Sys.getenv("PAPER2_TRUE_MODEL", "3"))
 replicates <- as.integer(Sys.getenv("PAPER2_REPLICATES", "1000"))
@@ -11,7 +11,7 @@ scenario <- switch(scenario_name,
 true_theta <- prior_for_spec(model_specs[true_index, ], alpha = scenario$true_alpha)$mean
 stem <- paste0("timebudget_", tolower(scenario_name), "_true_", true_index,
                "_t", time_budget)
-path <- paste0("paper2/output/", stem, ".csv")
+path <- paste0("reliability-oriented-design/output/", stem, ".csv")
 completed <- if (file.exists(path)) read.csv(path) else data.frame()
 first <- if (nrow(completed)) max(completed$replicate) + 1L else 1L
 if (first <= replicates) for (replicate in first:replicates) {
@@ -45,5 +45,5 @@ stopifnot(nrow(final) == 2 * replicates, all(table(final$policy) == replicates),
           all(is.finite(final$bma_error)), all(final$total_time <= time_budget))
 writeLines(c(paste("time_budget", time_budget), paste("replicates", replicates),
   "particles 800", "jitter 0.01", "maximum_batches 23"),
-  paste0("paper2/output/", stem, "_config.txt"))
+  paste0("reliability-oriented-design/output/", stem, "_config.txt"))
 cat("Finished", stem, "at", format(Sys.time()), "\n")

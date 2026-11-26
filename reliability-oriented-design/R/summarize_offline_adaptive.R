@@ -1,4 +1,4 @@
-candidates <- read.csv("paper2/output/quadrature_candidate_diagnostics.csv")
+candidates <- read.csv("reliability-oriented-design/output/quadrature_candidate_diagnostics.csv")
 
 best_candidates <- function(x) {
   do.call(rbind, lapply(split(x, x$batch), function(z) z[which.min(z$utility), ]))
@@ -50,7 +50,7 @@ summarize_quadrature <- function(candidates, order) {
 
 convergence_summary <- summarize_quadrature(candidates, 14)
 high_order_summary <- summarize_quadrature(candidates, 18)
-write.csv(convergence_summary, "paper2/output/quadrature_convergence_summary.csv", row.names = FALSE)
-write.csv(high_order_summary, "paper2/output/quadrature_high_order_summary.csv", row.names = FALSE)
+write.csv(convergence_summary, "reliability-oriented-design/output/quadrature_convergence_summary.csv", row.names = FALSE)
+write.csv(high_order_summary, "reliability-oriented-design/output/quadrature_high_order_summary.csv", row.names = FALSE)
 print(convergence_summary, row.names = FALSE)
 print(high_order_summary, row.names = FALSE)

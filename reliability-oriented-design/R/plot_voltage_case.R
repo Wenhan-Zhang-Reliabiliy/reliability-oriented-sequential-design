@@ -1,5 +1,5 @@
-trajectory <- read.csv("paper2/output/voltage_case_trajectory.csv")
-distribution <- read.csv("paper2/output/voltage_reliability_distribution.csv")
+trajectory <- read.csv("reliability-oriented-design/output/voltage_case_trajectory.csv")
+distribution <- read.csv("reliability-oriented-design/output/voltage_reliability_distribution.csv")
 models <- c("W-L", "W-Q", "LN-L", "LN-Q")
 observations <- c("Current-status", "Exact times")
 colors <- c(`W-L` = "#0072B2", `W-Q` = "#009E73",
@@ -33,9 +33,9 @@ plot_case <- function() {
          col = c("#0072B2", "#D55E00", "#666666"), lty = c(1, 2, 3),
          lwd = c(2, 2, 1), bty = "n", cex = 0.8)
 }
-cairo_pdf("paper2/output/voltage_case.pdf", width = 10, height = 4.5, family = "Arial")
+cairo_pdf("reliability-oriented-design/output/voltage_case.pdf", width = 10, height = 4.5, family = "Arial")
 plot_case()
 dev.off()
-png("paper2/output/voltage_case.png", width = 10, height = 4.5, units = "in", res = 180)
+png("reliability-oriented-design/output/voltage_case.png", width = 10, height = 4.5, units = "in", res = 180)
 plot_case()
 dev.off()

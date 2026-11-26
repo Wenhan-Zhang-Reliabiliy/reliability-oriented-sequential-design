@@ -6,8 +6,8 @@ for (scenario in c("Sparse", "Offset")) {
   for (particles in c(800, 3200)) {
     for (jitter in c(0.01, 0)) {
       Sys.setenv(PAPER2_PARTICLES = particles, PAPER2_JITTER = jitter)
-      source("paper2/R/run_sensitivity_cell.R")
+      source("reliability-oriented-design/R/run_sensitivity_cell.R")
     }
   }
 }
-source("paper2/R/summarize_sensitivity.R")
+source("reliability-oriented-design/R/summarize_sensitivity.R")

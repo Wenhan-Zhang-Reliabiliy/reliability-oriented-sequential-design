@@ -1,9 +1,9 @@
-source("paper2/R/model_discrimination.R")
+source("reliability-oriented-design/R/model_discrimination.R")
 set.seed(20261122)
 scenarios <- c("Baseline", "Sparse", "Offset")
 policies <- c("Entropy", "Cyclic", "Static", "Reliability")
 files <- unlist(lapply(scenarios, function(scenario) {
-  paste0("paper2/output/confirmatory_", tolower(scenario), "_true_", 1:4, ".csv")
+  paste0("reliability-oriented-design/output/confirmatory_", tolower(scenario), "_true_", 1:4, ".csv")
 }))
 results <- do.call(rbind, lapply(files, read.csv))
 results$true_h <- NA_real_
@@ -28,7 +28,7 @@ cell_summary <- do.call(rbind, lapply(split(results,
     h_bias = mean(x$bma_error), h_estimate_sd = sd(x$bma_error),
     h_bias_mcse = sd(x$bma_error) / sqrt(nrow(x)))
 }))
-write.csv(cell_summary, "paper2/output/secondary_cell_summary.csv", row.names = FALSE)
+write.csv(cell_summary, "reliability-oriented-design/output/secondary_cell_summary.csv", row.names = FALSE)
 
 bootstrap_indices <- function(n) matrix(sample.int(n, n * 5000, replace = TRUE), nrow = n)
 ratio_interval <- function(numerator, denominator, indices) {
@@ -78,7 +78,7 @@ for (scenario in scenarios) for (index in 1:4) {
   }
 }
 output <- do.call(rbind, output)
-write.csv(output, "paper2/output/secondary_comparisons.csv", row.names = FALSE)
+write.csv(output, "reliability-oriented-design/output/secondary_comparisons.csv", row.names = FALSE)
 print(aggregate(natural_error ~ scenario + true_model + policy, results, function(x) {
   sqrt(mean(x^2))
 }), row.names = FALSE)

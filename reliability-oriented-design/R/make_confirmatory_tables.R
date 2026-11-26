@@ -1,5 +1,5 @@
-summary <- read.csv("paper2/output/confirmatory_cell_summary.csv")
-comparisons <- read.csv("paper2/output/confirmatory_comparisons.csv")
+summary <- read.csv("reliability-oriented-design/output/confirmatory_cell_summary.csv")
+comparisons <- read.csv("reliability-oriented-design/output/confirmatory_comparisons.csv")
 scenarios <- c("Baseline", "Sparse", "Offset")
 models <- c("W-L", "W-Q", "LN-L", "LN-Q")
 policies <- c("Entropy", "Cyclic", "Static", "Reliability")
@@ -17,7 +17,7 @@ for (scenario in scenarios) for (model in models) {
     x$bma_rmse[1], x$bma_rmse[2], x$bma_rmse[3], x$bma_rmse[4]))
 }
 lines <- c(lines, "\\bottomrule", "\\end{tabular}")
-writeLines(lines, "paper2/manuscript/confirmatory_policy_table.tex")
+writeLines(lines, "reliability-oriented-design/manuscript/confirmatory_policy_table.tex")
 
 format_reduction <- function(x) {
   sprintf("%.1f\\%% [%.1f, %.1f]", x$rmse_reduction, x$rmse_lower, x$rmse_upper)
@@ -33,7 +33,7 @@ for (scenario in scenarios) for (model in models) {
   lines[length(lines)] <- paste0(lines[length(lines)], " \\\\")
 }
 lines <- c(lines, "\\bottomrule", "\\end{tabular}")
-writeLines(lines, "paper2/manuscript/confirmatory_comparison_table.tex")
+writeLines(lines, "reliability-oriented-design/manuscript/confirmatory_comparison_table.tex")
 
 lines <- c("\\begin{tabular}{llrrrrr}", "\\toprule",
   "Scenario & Model & BMA & MAP & Oracle & Within var. & Between var. \\\\", "\\midrule")
@@ -45,9 +45,9 @@ for (scenario in scenarios) for (model in models) {
     x$mean_within_variance, x$mean_between_variance))
 }
 lines <- c(lines, "\\bottomrule", "\\end{tabular}")
-writeLines(lines, "paper2/manuscript/confirmatory_inference_table.tex")
+writeLines(lines, "reliability-oriented-design/manuscript/confirmatory_inference_table.tex")
 
-trajectory <- read.csv("paper2/output/voltage_case_trajectory.csv")
+trajectory <- read.csv("reliability-oriented-design/output/voltage_case_trajectory.csv")
 lines <- c("\\begin{tabular}{llrrr}", "\\toprule",
   "Observation & Model & Posterior probability & Mean of $h$ & Mean of $R$ \\\\",
   "\\midrule")
@@ -62,10 +62,10 @@ for (observation in c("Current-status", "Exact times")) {
     x$bma_estimate[1], x$bma_reliability[1]), "\\midrule")
 }
 lines <- c(lines, "\\bottomrule", "\\end{tabular}")
-writeLines(lines, "paper2/manuscript/case_table.tex")
+writeLines(lines, "reliability-oriented-design/manuscript/case_table.tex")
 
-secondary <- read.csv("paper2/output/secondary_comparisons.csv")
-secondary_summary <- read.csv("paper2/output/secondary_cell_summary.csv")
+secondary <- read.csv("reliability-oriented-design/output/secondary_comparisons.csv")
+secondary_summary <- read.csv("reliability-oriented-design/output/secondary_cell_summary.csv")
 natural <- secondary[secondary$type == "Natural-scale policy" &
                        secondary$comparison == "Entropy", ]
 lines <- c("\\begin{tabular}{llrrrc}", "\\toprule",
@@ -82,4 +82,4 @@ for (scenario in scenarios) for (model in models) {
     reliability_row$natural_rmse, x$estimate, x$lower, x$upper))
 }
 lines <- c(lines, "\\bottomrule", "\\end{tabular}")
-writeLines(lines, "paper2/manuscript/natural_scale_table.tex")
+writeLines(lines, "reliability-oriented-design/manuscript/natural_scale_table.tex")

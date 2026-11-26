@@ -1,4 +1,4 @@
-source("paper2/R/model_discrimination.R")
+source("reliability-oriented-design/R/model_discrimination.R")
 set.seed(20261123)
 scenarios <- c("Baseline", "Sparse", "Offset")
 policies <- c("Entropy", "Cyclic", "Static", "Reliability")
@@ -30,9 +30,9 @@ bootstrap_ratio <- function(proposed, comparator) {
 static_summary <- list()
 static_comparisons <- list()
 for (scenario in scenarios) for (index in 1:4) {
-  static <- read.csv(paste0("paper2/output/staticreliability_", tolower(scenario),
+  static <- read.csv(paste0("reliability-oriented-design/output/staticreliability_", tolower(scenario),
                             "_true_", index, ".csv"))
-  main <- read.csv(paste0("paper2/output/confirmatory_", tolower(scenario),
+  main <- read.csv(paste0("reliability-oriented-design/output/confirmatory_", tolower(scenario),
                           "_true_", index, ".csv"))
   online <- main[main$policy == "Reliability", ]
   static <- static[order(static$replicate), ]
@@ -61,11 +61,11 @@ for (scenario in scenarios) for (index in 1:4) {
 }
 static_summary <- do.call(rbind, static_summary)
 static_comparisons <- do.call(rbind, static_comparisons)
-write.csv(static_summary, "paper2/output/static_reliability_summary.csv", row.names = FALSE)
-write.csv(static_comparisons, "paper2/output/static_reliability_comparisons.csv", row.names = FALSE)
+write.csv(static_summary, "reliability-oriented-design/output/static_reliability_summary.csv", row.names = FALSE)
+write.csv(static_comparisons, "reliability-oriented-design/output/static_reliability_comparisons.csv", row.names = FALSE)
 
-monotone <- read.csv("paper2/output/confirmatory_monotone_true_4.csv")
-static <- read.csv("paper2/output/staticreliability_monotone_true_4.csv")
+monotone <- read.csv("reliability-oriented-design/output/confirmatory_monotone_true_4.csv")
+static <- read.csv("reliability-oriented-design/output/staticreliability_monotone_true_4.csv")
 monotone <- rbind(monotone, static[, intersect(names(monotone), names(static))])
 monotone$natural_error <- natural_errors(monotone, "Monotone", 4)
 monotone_summary <- do.call(rbind, lapply(split(monotone, monotone$policy), function(x) {
@@ -74,7 +74,7 @@ monotone_summary <- do.call(rbind, lapply(split(monotone, monotone$policy), func
     natural_rmse = sqrt(mean(x$natural_error^2)), oracle_rmse = sqrt(mean(x$oracle_error^2)),
     mean_seconds = mean(x$elapsed))
 }))
-write.csv(monotone_summary, "paper2/output/monotone_summary.csv", row.names = FALSE)
+write.csv(monotone_summary, "reliability-oriented-design/output/monotone_summary.csv", row.names = FALSE)
 online <- monotone[monotone$policy == "Reliability", ]
 monotone_comparisons <- list()
 for (baseline in c("Entropy", "Cyclic", "Static", "Static-Reliability")) {
@@ -89,7 +89,7 @@ for (baseline in c("Entropy", "Cyclic", "Static", "Static-Reliability")) {
   }
 }
 monotone_comparisons <- do.call(rbind, monotone_comparisons)
-write.csv(monotone_comparisons, "paper2/output/monotone_comparisons.csv", row.names = FALSE)
+write.csv(monotone_comparisons, "reliability-oriented-design/output/monotone_comparisons.csv", row.names = FALSE)
 print(static_comparisons, row.names = FALSE)
 print(monotone_summary, row.names = FALSE)
 print(monotone_comparisons, row.names = FALSE)
